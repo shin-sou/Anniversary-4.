@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our 4 Months ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:380px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.page.active{
+display:block;
+}
+
+h1{
+color:#ff3d6e;
+}
+
+p{
+font-size:18px;
+color:#333;
+}
+
+button{
+margin-top:20px;
+padding:10px 22px;
+border:none;
+border-radius:12px;
+background:#ff3d6e;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff1e56;
+}
+
+img{
+width:100%;
+border-radius:15px;
+margin-top:15px;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-100vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page active">
+<h1>Happy 4 Months ❤️</h1>
+
+<p>
+BABYYYY. IT HAS BEEN 4 MONTHS ALREADY?<br>
+THAT FELT LIKE NO LONGER THAN 4 DAYS IF I AM BEING HONEST.<br>
+WITH YOU I DONT EVEN UNDERSTAND HOW TIME PASSES THIS QUICK.
+</p>
+
+<button onclick="nextPage()">Next</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page">
+<h1>Our Memories 📸</h1>
+
+<p>
+Baby. I wanted to thank you.<br>
+Thank you for these 4 months. Thank you for being right beside me.<br>
+Through everything, no matter what, you have been here right beside me.<br>
+Thank you for giving me the honour of calling you mine. Thank you my love.
+</p>
+
+<img src="yourphoto.jpeg">
+
+<button onclick="nextPage()">Next</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page">
+<h1>Thank You ❤️</h1>
+
+<p>
+Thank you for your love,<br>
+your bright, exquisitely dimply, and enchantingly curly love.<br>
+And I wish to stay tangled in those very curls my entire life.
+</p>
+
+<button onclick="nextPage()">Next</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page">
+<h1>One Last thing 💌</h1>
+
+<p>
+4 months down,<br>
+and every next month of our lives to go.<br><br>
+
+<b>Will you stay with me forever?</b>
+</p>
+
+<button onclick="alert('I love you ❤️. Thank you for everything my love. Your presence means more to me than I could ever describe with mere words. Thank You for everything. I love you. More than words could ever desribe. Hehe.')">Yes ❤️</button>
+</div>
+
+<script>
+
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage(){
+pages[currentPage].classList.remove("active");
+currentPage++;
+pages[currentPage].classList.add("active");
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*30)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
